@@ -1,11 +1,11 @@
 ---
 name: integration-test
-description: Write, run or debug a Horizon-QA (HQA) integration test for a GTNH mod on Minecraft 1.7.10 - recipes, multiblock formation, EU use, inventories, sync, regression tests for a bug fix. Use when asked for a GameTest or integration test, or when a change to machine or recipe behavior needs a check that runs in CI. For a one-off look at rendering or a GUI, use ingame-check instead. Pure Java logic belongs in a JUnit test under src/test.
+description: Write, run or debug a Horizon-QA (HQA) integration test for a GTNH mod on Minecraft 1.7.10 - recipes, multiblock formation, EU use, inventories, sync, GUI behavior, regression tests for a bug fix. Use when asked for a GameTest or integration test, or when a change to machine or recipe behavior needs a check that runs in CI. For a one-off look at rendering or a GUI, use ingame-check instead. Pure Java logic belongs in a JUnit test under src/test.
 ---
 
 # Integration test with Horizon-QA
 
-Horizon-QA runs tests inside a real Minecraft server. This skill covers where things go in GTNH mods and the mistakes to avoid. The workflow and API are in the Horizon-QA docs.
+Horizon-QA runs tests inside a real Minecraft server, or a real client for GUIs and input. This skill covers where things go in GTNH mods and the mistakes to avoid. The workflow and API are in the Horizon-QA docs.
 
 ## 1. Read the docs
 
@@ -34,6 +34,16 @@ If the mod has no Horizon-QA dependency, ask before adding it, then follow `docs
 - Restore any global state the test changes, such as recipes, registries or config.
 - Never invent structure files or tile NBT. Reuse an existing one, generate one with `GTStructureBuilder` if the pinned version has it, or ask the user to export one with the Horizon Wand.
 - For a bug fix, confirm the test fails without the fix.
+
+### Client tests
+
+Use one only when the assertion needs a screen, player input or rendering. Otherwise write a server test.
+
+- Single-client tests need Horizon-QA 0.15.3, and tests with several players need 0.15.5. Read `docs/guide/client-tests.md` or `docs/guide/multiplayer.md` at the pinned tag.
+- Put single-client tests in a holder with `clientOnly = true`, so a dedicated server never loads client classes. Multiplayer tests go in a normal holder, with their client actions registered from the client proxy.
+- Assert the resulting state. `capture` saves a screenshot but does not compare it with anything.
+- Run them with the command from that page, not the `runServer` command below. It differs between versions.
+- GTNH's shared CI workflow only starts `runServer`, so it does not run them. Tell the user they need a CI job of their own.
 
 ## 3. Run exactly that test
 

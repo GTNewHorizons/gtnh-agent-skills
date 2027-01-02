@@ -7,7 +7,7 @@ description: Check a GTNH mod change in a running Minecraft 1.7.10 dev client wi
 
 MarionetteNH drives a real dev client from the shell. This skill covers setup and cleanup. The commands themselves are documented in the MarionetteNH checkout's `AGENTS.md`. Read that first, then use `marionette help <command>`.
 
-If the behavior can be asserted and should stay fixed, also write a Horizon-QA test (`integration-test`).
+If the behavior can be asserted and should stay fixed, also write a Horizon-QA test (`integration-test`). That includes GUI behavior, which Horizon-QA can test in a real client.
 
 ## 1. Find MarionetteNH
 
@@ -38,7 +38,7 @@ MARIONETTE_MAX_BLOCK_SECONDS=0 marionette launch --task runClient --install --in
 - Put the steps in one `session` script. Use real input (`use`, `key`, `click-slot`) for what the player does, and read results with `peek` and `block`.
 - Check the state as well as the picture. For synced values, read both `--side server` and `--side client`.
 - Try the edge cases too: power lost, machine disabled, chunk unloaded and reloaded, block broken, feature toggled back off.
-- For `run` with quotes in the code, use `--file`. Session lines do not survive nested quoting.
+- In a session line, put single quotes around an argument that contains double quotes: `run --code 'foo("bar")'`. For longer code, use `--file`.
 - Item metadata goes in the id: `give --item gregtech:gt.blockmachines@<id>`.
 - For an empty hand, select an empty hotbar slot with `key --key <1-9>` and confirm `held` is null with `inventory`. `give` can't give air.
 - `tp` resets survival flight, so start flying after it.
