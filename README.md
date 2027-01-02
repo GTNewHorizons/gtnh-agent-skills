@@ -5,7 +5,7 @@ Shared skills for coding agents working on GTNH mods, packaged as a plugin marke
 | Skill | Use it for | Tool |
 | --- | --- | --- |
 | `ingame-check` | Seeing a change work in a running client, screenshots | [MarionetteNH](https://github.com/GTNewHorizons/MarionetteNH) |
-| `integration-test` | Recipes, multiblocks and regressions that CI should keep checking | [Horizon-QA](https://github.com/GTNewHorizons/Horizon-QA) |
+| `integration-test` | Recipes, multiblocks, GUI behavior and regressions that should stay tested | [Horizon-QA](https://github.com/GTNewHorizons/Horizon-QA) |
 
 Anything made with these still has to follow the [GTNH AI Policy](https://github.com/GTNewHorizons/GTNH-Dev-Doc/blob/master/AI_POLICY.md).
 

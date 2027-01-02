@@ -1,6 +1,6 @@
 {
   "name": "gtnh-testing",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Test GTNH mods in a running game with MarionetteNH and write integration tests with Horizon-QA",
   "author": { "name": "GTNewHorizons" },
   "repository": "https://github.com/GTNewHorizons/gtnh-agent-skills"
